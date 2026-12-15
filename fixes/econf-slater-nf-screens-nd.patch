@@ -1,0 +1,60 @@
+From e307d7c08600fdba30b59002f731cad40aade649 Mon Sep 17 00:00:00 2001
+From: Piyush Raj <280929314+piyushraj44@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 16:00:35 +0530
+Subject: [PATCH] Slater screening: nf no longer screens nd
+
+---
+ mendeleev/econf.py             |  7 ++++++-
+ tests/test_econf/test_econf.py | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/mendeleev/econf.py b/mendeleev/econf.py
+index b10ae88..275fb60 100644
+--- a/mendeleev/econf.py
++++ b/mendeleev/econf.py
+@@ -357,7 +357,12 @@ class ElectronicConfiguration(object):
+                 sum(v for k, v in self.conf.items() if k[0] == n and k[1] == o) - ne
+             )
+ 
+-            n1 = sum(float(v) for k, v in self.conf.items() if k[0] == n and k[1] != o)
++            # only groups to the left of (n, o) in Slater's ordering screen with
++            # weight 1.00 within shell n: s and p for nd, s, p and d for nf
++            left = ("s", "p") if o == "d" else ("s", "p", "d")
++            n1 = sum(
++                float(v) for k, v in self.conf.items() if k[0] == n and k[1] in left
++            )
+             n2 = sum(float(v) for k, v in self.conf.items() if k[0] in range(1, n))
+ 
+         else:
+diff --git a/tests/test_econf/test_econf.py b/tests/test_econf/test_econf.py
+index 27a16f2..74fcec7 100644
+--- a/tests/test_econf/test_econf.py
++++ b/tests/test_econf/test_econf.py
+@@ -1,3 +1,5 @@
++import pytest
++
+ from mendeleev.econf import ElectronicConfiguration
+ from mendeleev import element
+ 
+@@ -38,3 +40,18 @@ def test_nvalence():
+ 
+     th = element("Th")
+     assert th.nvalence() == 4
++
++
++def test_slater_screening_right_group_does_not_screen():
++    # Slater's groups: (3s,3p)(3d)(4s,4p)(4d)(4f)(5s,5p)... only groups to the
++    # left screen with weight 1.00, so 4f electrons do not screen a 4d electron
++    hf = element("Hf")
++    assert ElectronicConfiguration(hf.econf).slater_screening(4, "d") == pytest.approx(39.15)
++    assert hf.zeff(n=4, o="d") == pytest.approx(32.85)
++
++    # Ce is [Xe] 4f1 5d1 6s2
++    assert element("Ce").zeff(n=4, o="d") == pytest.approx(18.85)
++
++    # the nf group lies to the right of nd, nd and below: 4g does not screen 4f
++    ec = ElectronicConfiguration("3d10 4d2 4f2 4g3")
++    assert ec.slater_screening(4, "f") == pytest.approx(10 + 2 + 0.35)
+-- 
+2.56.0
+
