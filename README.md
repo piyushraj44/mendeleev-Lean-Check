@@ -22,3 +22,7 @@ cd lean && lake build && lake build utils_diff econf_diff en_diff ion_diff eleme
 ```
 
 I used Claude Opus 5.5 and Sonnet 5.5 to write the Lean models and test scripts, and checked the findings and reran every reproducer myself.
+
+## Licence
+
+The code, models, tests and bug records in this repository are under the MIT licence in [LICENSE](LICENSE). mendeleev is a separate project under its own MIT licence, and `requirements.txt` installs it rather than copying it here. `lean/MendeleevLean/Element/Data.lean` is exported from mendeleev's database by `difftest/export_element_data.py`. The Python excerpts quoted in the model comments come from mendeleev.
