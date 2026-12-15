@@ -1,0 +1,10 @@
+id: ion-no-lower-charge-bound
+title: "Ion accepts absurdly negative charges"
+area: Ion
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: ion.py:32-39
+property: MendeleevLean.Ion.ion_no_lower_bound_bug
+summary: "The q setter rejects only 0 and values above Z. Ion('Cl', -50) is accepted and reports 67 electrons (Z - q), far more than an atom can hold. A sensible lower bound is needed, and at least electrons must stay at or below 2*Z."
+upstream: NEW

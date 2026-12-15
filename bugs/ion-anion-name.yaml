@@ -1,0 +1,10 @@
+id: ion-anion-name
+title: "Anion names print the minus sign twice"
+area: Ion
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: ion.py:55-58
+property: MendeleevLean.Ion.ion_anion_name_bug
+summary: "Ion.name formats the signed charge and then appends a sign, so a negative charge gives Ion('Cl', -1).name == 'Chlorine -1- ion'. Cations are fine ('Chlorine 1+ ion'). The magnitude abs(charge) should be used."
+upstream: NEW

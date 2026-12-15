@@ -1,0 +1,10 @@
+id: with-uncertainty-large-uncertainty
+title: "with_uncertainty fails for uncertainties of 10 or more"
+area: Formatting
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: models.py:1143-1144
+property: MendeleevLean.Ion.wu_positive_bug
+summary: "digits is -floor(log10(uncertainty)), which is -1 for an uncertainty of 12. The format spec becomes '.-1f' and with_uncertainty(1234.0, 12.0) raises ValueError. The expected output is something like '1234(12)' or '1.23(1)e3'; any positive uncertainty should work."
+upstream: NEW

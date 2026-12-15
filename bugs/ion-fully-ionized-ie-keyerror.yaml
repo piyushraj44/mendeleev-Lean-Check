@@ -1,0 +1,10 @@
+id: ion-fully-ionized-ie-keyerror
+title: "Fully ionized ion has no next ionization energy but raises KeyError"
+area: Ion
+kind: crash
+severity: low
+mendeleev_commit: b30426e
+source: ion.py:60-62
+property: MendeleevLean.Ion.ion_ie_fully_ionized_bug
+summary: "Ion('H', 1).ie reads ionenergies[2], which does not exist, and raises KeyError(2). A fully ionized ion (q == Z) has no next ionization energy; None would be the natural answer."
+upstream: NEW

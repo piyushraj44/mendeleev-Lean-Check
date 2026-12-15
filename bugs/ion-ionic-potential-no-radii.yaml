@@ -1,0 +1,10 @@
+id: ion-ionic-potential-no-radii
+title: "ionic_potential crashes when no ionic radius is recorded"
+area: Ion
+kind: crash
+severity: low
+mendeleev_commit: b30426e
+source: ion.py:97-111
+property: MendeleevLean.Ion.ion_potential_bug
+summary: "ionic_potential averages the matching radii with statistics.mean. When none match (Ion('Cl', 1), or Ion('Cl', -1) with the default most-reliable filter) the list is empty and StatisticsError is raised instead of a clear missing-data result."
+upstream: NEW

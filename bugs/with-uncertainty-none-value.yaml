@@ -1,0 +1,10 @@
+id: with-uncertainty-none-value
+title: "with_uncertainty crashes for a missing value with a known uncertainty"
+area: Formatting
+kind: crash
+severity: low
+mendeleev_commit: b30426e
+source: models.py:1138-1144
+property: MendeleevLean.Ion.wu_missing_bug
+summary: "Only the pair (None, None) is handled. with_uncertainty(None, 0.1) reaches the float format and raises TypeError. A missing value should print as 'None' however the uncertainty looks."
+upstream: NEW

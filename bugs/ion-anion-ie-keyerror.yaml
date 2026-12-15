@@ -1,0 +1,10 @@
+id: ion-anion-ie-keyerror
+title: "ie and ea of anions look up impossible ionization degrees"
+area: Ion
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: ion.py:60-66
+property: MendeleevLean.Ion.ion_ie_anion_bug
+summary: "For an anion q is negative, so ie reads ionenergies[q + 1] and ea reads ionenergies[q]. Ion('Cl', -1).ie raises KeyError(0) and .ea raises KeyError(-1), because the table starts at degree 1. The electron affinity of the neutral atom is the relevant quantity and is not what is looked up."
+upstream: NEW
