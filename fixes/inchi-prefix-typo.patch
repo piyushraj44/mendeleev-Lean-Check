@@ -1,0 +1,39 @@
+From c0617a621059d1debd83823575b7f9aab7f477ef Mon Sep 17 00:00:00 2001
+From: Piyush Raj <280929314+piyushraj44@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 15:59:20 +0530
+Subject: [PATCH] Fix InChI prefix typo
+
+---
+ mendeleev/models.py   | 2 +-
+ tests/test_element.py | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/mendeleev/models.py b/mendeleev/models.py
+index d935d53..58b539a 100644
+--- a/mendeleev/models.py
++++ b/mendeleev/models.py
+@@ -407,7 +407,7 @@ class Element(Base, ReprMixin, UnitMixin):
+ 
+         See: https://en.wikipedia.org/wiki/International_Chemical_Identifier
+         """
+-        return f"InchI=1S/{self.symbol}"
++        return f"InChI=1S/{self.symbol}"
+ 
+     @hybrid_method
+     def isotope(self, mass_number: int) -> Isotope:
+diff --git a/tests/test_element.py b/tests/test_element.py
+index 80a6c5c..50aa16c 100644
+--- a/tests/test_element.py
++++ b/tests/test_element.py
+@@ -144,3 +144,8 @@ def test_multiple_allotropes_warning():
+         p.boiling_point
+     with pytest.warns(UserWarning, match=r"check <P\.phase_transitions>"):
+         p.melting_point
++
++
++@pytest.mark.parametrize("symbol", ["H", "Fe", "Og"])
++def test_inchi_prefix(symbol):
++    assert element(symbol).inchi == f"InChI=1S/{symbol}"
+-- 
+2.56.0
+

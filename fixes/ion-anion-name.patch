@@ -1,0 +1,39 @@
+From 0ec76d61152afe49ff03df6754d8332a01f72a9b Mon Sep 17 00:00:00 2001
+From: Piyush Raj <280929314+piyushraj44@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 15:59:27 +0530
+Subject: [PATCH] Print anion charge magnitude in Ion.name
+
+---
+ mendeleev/ion.py  | 2 +-
+ tests/test_ion.py | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/mendeleev/ion.py b/mendeleev/ion.py
+index 8d60f1f..dcb29a9 100644
+--- a/mendeleev/ion.py
++++ b/mendeleev/ion.py
+@@ -54,7 +54,7 @@ class Ion:
+     @property
+     def name(self) -> str:
+         sign = "+" if self.charge > 0 else "-"
+-        return f"{self._element.name} {self.charge}{sign} ion"
++        return f"{self._element.name} {abs(self.charge)}{sign} ion"
+ 
+     @property
+     def ie(self) -> float:
+diff --git a/tests/test_ion.py b/tests/test_ion.py
+index 4b05a37..621cb16 100644
+--- a/tests/test_ion.py
++++ b/tests/test_ion.py
+@@ -70,3 +70,8 @@ def test_ie(fe2):
+ def test_repr(fe2):
+     assert repr(fe2) == "Fe²⁺"
+     assert str(fe2) == "Fe²⁺"
++
++
++@pytest.mark.parametrize("charge, name", [(-1, "Chlorine 1- ion"), (-2, "Chlorine 2- ion"), (1, "Chlorine 1+ ion")])
++def test_ion_name_sign(charge, name):
++    assert Ion("Cl", charge).name == name
+-- 
+2.56.0
+

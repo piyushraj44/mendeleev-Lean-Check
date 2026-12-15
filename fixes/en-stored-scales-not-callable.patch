@@ -1,0 +1,59 @@
+From f66df6d7d97a309d5ae7f09021dfe59f83cd18c5 Mon Sep 17 00:00:00 2001
+From: Piyush Raj <280929314+piyushraj44@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 15:58:57 +0530
+Subject: [PATCH] Make stored electronegativity scales callable
+
+---
+ mendeleev/models.py             | 6 +++---
+ tests/test_electronegativity.py | 9 +++++++++
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/mendeleev/models.py b/mendeleev/models.py
+index 3c90842..d935d53 100644
+--- a/mendeleev/models.py
++++ b/mendeleev/models.py
+@@ -712,15 +712,15 @@ class Element(Base, ReprMixin, UnitMixin):
+             "cottrell-sutton": self.electronegativity_cottrell_sutton,
+             "ghosh": self.electronegativity_ghosh,
+             "gordy": self.electronegativity_gordy,
+-            "gunnarsson-lundqvist": self.en_gunnarsson_lundqvist,
++            "gunnarsson-lundqvist": lambda: self.en_gunnarsson_lundqvist,
+             "li-xue": self.electronegativity_li_xue,
+             "martynov-batsanov": self.electronegativity_martynov_batsanov,
+-            "miedema": self.en_miedema,
++            "miedema": lambda: self.en_miedema,
+             "mullay": self.electronegativity_mullay,
+             "mulliken": self.electronegativity_mulliken,
+             "nagle": self.electronegativity_nagle,
+             "pauling": self.electronegativity_pauling,
+-            "robles-bartolotti": self.en_robles_bartolotti,
++            "robles-bartolotti": lambda: self.en_robles_bartolotti,
+             "sanderson": self.electronegativity_sanderson,
+         }
+ 
+diff --git a/tests/test_electronegativity.py b/tests/test_electronegativity.py
+index ff0601d..43ebd9f 100644
+--- a/tests/test_electronegativity.py
++++ b/tests/test_electronegativity.py
+@@ -1,5 +1,6 @@
+ import pytest
+ 
++from mendeleev import element
+ from mendeleev.models import Element
+ from mendeleev.electronegativity import (
+     allred_rochow,
+@@ -122,3 +123,11 @@ def test_invalid_inputs():
+     x = 2
+     with pytest.raises(ValueError):
+         interpolate_property(x, x_ref, y_ref)
++
++
++@pytest.mark.parametrize("scale", ["miedema", "gunnarsson-lundqvist", "robles-bartolotti"])
++def test_stored_scales_are_callable(scale):
++    e = element("Fe")
++    assert callable(e.electronegativity_scales(scale))
++    value = e.electronegativity(scale=scale)
++    assert value is None or isinstance(value, float)
+-- 
+2.56.0
+
