@@ -1,0 +1,17 @@
+id: en-sanderson-array
+title: electronegativity_sanderson() returns a 1-element array for almost every element
+area: Electronegativity
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: mendeleev/electronegativity.py:46-67 and mendeleev/models.py:884-899
+property: MendeleevLean.Electronegativity.sanderson_inside_noble_range_is_array
+summary: >
+  interpolate_property() returns np.interp([x], ...), a 1-element array,
+  when x lies inside the noble-gas range (Z = 2 to 118) and a scalar when it
+  is extrapolated (only hydrogen). So electronegativity_sanderson() returns
+  an ndarray of shape (1,) for 117 of the 118 elements and a float for
+  hydrogen, while the annotation says float. The value itself is right
+  (fluorine 1.0177). Lean proves the array result for every Z from 2 to 118
+  and the scalar result for Z = 1.
+upstream: REPORTED issue #290, PR #291

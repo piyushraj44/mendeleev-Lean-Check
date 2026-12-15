@@ -13,3 +13,6 @@ import MendeleevLean.Element.Model
 import MendeleevLean.Element.Data
 import MendeleevLean.Element.Spec
 import MendeleevLean.Element.Props
+import MendeleevLean.Electronegativity.Model
+import MendeleevLean.Electronegativity.Spec
+import MendeleevLean.Electronegativity.Props

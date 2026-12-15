@@ -1,0 +1,14 @@
+id: en-docstrings-say-allred-rochow
+title: cottrell_sutton and gordy docstrings say "Allred and Rochow"
+area: Electronegativity
+kind: docs
+severity: low
+mendeleev_commit: b30426e
+source: mendeleev/electronegativity.py:92-113
+property: MendeleevLean.Electronegativity.cottrell_sutton_gordy_are_not_allred_rochow
+summary: >
+  Both docstrings say the electronegativity is calculated "according to the
+  definition of Allred and Rochow", copied from allred_rochow(). The
+  functions compute sqrt(Zeff / r) (Cottrell and Sutton) and Zeff / r
+  (Gordy). For fluorine neither equals the Allred-Rochow value Zeff / r^2.
+upstream: NEW

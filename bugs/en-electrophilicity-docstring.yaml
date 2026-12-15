@@ -1,0 +1,14 @@
+id: en-electrophilicity-docstring
+title: electrophilicity docstring drops the square and uses a different hardness than hardness()
+area: Electronegativity
+kind: docs
+severity: low
+mendeleev_commit: b30426e
+source: mendeleev/models.py:689-703
+property: MendeleevLean.Electronegativity.electrophilicity_is_half_of_spec
+summary: >
+  The docstring says omega = mu / (2 eta), which is negative for every element. The code returns
+  (I + A)^2 / (8 (I - A)), which is mu^2 / (2 eta) with eta = I - A (Parr et al. 1999), while
+  Element.hardness() uses eta = (I - A) / 2. So mu^2 / (2 * hardness()) is twice the returned value
+  (fluorine: 7.73 vs 3.87 eV). The code matches the paper; the docstring should give the square and say which eta it uses.
+upstream: NEW

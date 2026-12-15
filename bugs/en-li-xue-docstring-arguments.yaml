@@ -1,0 +1,14 @@
+id: en-li-xue-docstring-arguments
+title: li_xue docstring documents arguments the function does not have
+area: Electronegativity
+kind: docs
+severity: low
+mendeleev_commit: b30426e
+source: mendeleev/electronegativity.py:116-133
+property: MendeleevLean.Electronegativity.li_xue_docstring_arguments_wrong
+summary: >
+  li_xue(ionization_energy, radius, valence_pqn) documents its arguments as
+  charge, radius and valence_pqn, and describes radius as a choice between
+  crystal_radius and ionic_radius (which belongs to the Element method). The
+  parameter ionization_energy is not documented at all.
+upstream: NEW
