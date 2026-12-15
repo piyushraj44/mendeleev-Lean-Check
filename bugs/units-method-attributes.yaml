@@ -1,0 +1,11 @@
+id: units-method-attributes
+title: "Units registered for methods: <name>_u raises TypeError"
+area: Units
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:144-163 (UnitMixin.__getattr__), unit table mendeleev/elements.db propertymetadata"
+property: Props.method_rows_typeerror
+summary: >-
+  Units are registered for 11 Element attributes that are methods (hardness, softness and nine electronegativity_*). The accessor multiplies the bound method by the unit, so hardness_u and the others raise TypeError for every element.
+upstream: NEW

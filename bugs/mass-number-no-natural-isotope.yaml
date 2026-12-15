@@ -1,0 +1,11 @@
+id: mass-number-no-natural-isotope
+title: "mass_number is the first table row for elements without a natural isotope"
+area: Element
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:516-531"
+property: Props.tc_mass_number
+summary: >-
+  For the 34 elements with no known abundance (such as Tc and Pu) mass_number falls back to the first table row, the lowest mass number. Tc gives 83 (longest-lived is Tc-97) and Pu gives 221 (Pu-244); neutrons inherits the error.
+upstream: NEW

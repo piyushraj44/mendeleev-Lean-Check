@@ -9,3 +9,7 @@ import MendeleevLean.Ion.Format
 import MendeleevLean.Ion.Model
 import MendeleevLean.Ion.Spec
 import MendeleevLean.Ion.Props
+import MendeleevLean.Element.Model
+import MendeleevLean.Element.Data
+import MendeleevLean.Element.Spec
+import MendeleevLean.Element.Props

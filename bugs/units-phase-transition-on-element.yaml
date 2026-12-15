@@ -1,0 +1,11 @@
+id: units-phase-transition-on-element
+title: "Units for critical and triple point values are registered on Element, but the attributes live on PhaseTransition"
+area: Units
+kind: crash
+severity: low
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:144-163, 1282-1300; unit table mendeleev/elements.db propertymetadata"
+property: Props.missing_rows_attributeerror
+summary: >-
+  Units for critical_temperature, critical_pressure, triple_point_temperature and triple_point_pressure are registered for Element, but those attributes live on PhaseTransition. Element.critical_temperature_u raises AttributeError.
+upstream: NEW

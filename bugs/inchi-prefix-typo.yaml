@@ -1,0 +1,11 @@
+id: inchi-prefix-typo
+title: "InChI string is spelled InchI=1S/ and the NIST link is built from it"
+area: Element
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:405-410, 486-490"
+property: Props.inchi_wrong_for_all
+summary: >-
+  Element.inchi builds 'InchI=1S/' instead of the standard 'InChI=1S/', for all 118 elements. nist_webbook_url is built from it. Issue #24 and PR #67 added the link but did not report the spelling.
+upstream: NEW

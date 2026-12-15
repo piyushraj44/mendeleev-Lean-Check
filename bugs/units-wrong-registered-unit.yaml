@@ -1,0 +1,11 @@
+id: units-wrong-registered-unit
+title: "Registered units do not match the formulas (miedema_molar_volume, allred_rochow)"
+area: Units
+kind: units
+severity: medium
+mendeleev_commit: b30426e
+source: "unit table mendeleev/elements.db propertymetadata; mendeleev/models.py:321, 752-754; mendeleev/electronegativity.py:78-88"
+property: Props.wrong_units
+summary: >-
+  miedema_molar_volume is registered as cm^3 but is a molar volume (cm^3/mol), so Fe.miedema_molar_volume_u is 7.09 cm^3. electronegativity_allred_rochow is Zeff/r^2, i.e. e/pm^2, but is registered as e^2/pm^2.
+upstream: NEW

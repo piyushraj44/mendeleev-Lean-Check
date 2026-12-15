@@ -1,0 +1,11 @@
+id: units-allen-ghosh-wrong-attribute
+title: "Unit of Allen and Ghosh electronegativity is attached to the method name, not the stored value"
+area: Units
+kind: units
+severity: low
+mendeleev_commit: b30426e
+source: "unit table mendeleev/elements.db propertymetadata; mendeleev/models.py:748-768"
+property: Props.en_allen_u_attributeerror
+summary: >-
+  The units for Allen and Ghosh electronegativity are registered on the methods, not on the stored en_allen and en_ghosh. So en_allen_u raises AttributeError and electronegativity_allen_u raises TypeError: no accessor gives these values a unit.
+upstream: NEW

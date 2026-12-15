@@ -1,0 +1,11 @@
+id: isotope-unbound-marked-stable
+title: "Isotopes with no natural abundance are marked stable"
+area: Isotope
+kind: data
+severity: medium
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:1195-1198"
+property: Props.unnatural_but_stable_count
+summary: >-
+  Isotope.is_stable is "not is_radioactive", and every truly stable nuclide occurs in nature. Yet 84 isotopes with no abundance have is_radioactive false, so is_stable is True, for example Li-12, B-18, Tc-83, Tc-84, Tc-85 and No-248. Technetium has no stable isotope but three are reported stable. Likely cause: entries without a measured half-life default to not radioactive.
+upstream: NEW

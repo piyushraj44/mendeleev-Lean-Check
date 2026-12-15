@@ -1,0 +1,11 @@
+id: en-stored-scales-not-callable
+title: "electronegativity() crashes for three advertised scales"
+area: Element
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: "mendeleev/models.py:705-746"
+property: Props.miedema_typeerror_all
+summary: >-
+  electronegativity_scales() lists miedema, gunnarsson-lundqvist and robles-bartolotti, but stores plain floats for them instead of methods. electronegativity(scale) calls the float and raises TypeError for all 118 elements.
+upstream: NEW
