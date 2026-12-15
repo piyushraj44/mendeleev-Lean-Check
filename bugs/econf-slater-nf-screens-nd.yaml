@@ -1,0 +1,18 @@
+id: econf-slater-nf-screens-nd
+title: slater_screening counts nf electrons as screening nd electrons
+area: Econf
+kind: wrong-result
+severity: medium
+mendeleev_commit: b30426e
+source: mendeleev/econf.py:360
+property: MendeleevLean.Econf.slater_hf_4d_disagrees
+summary: >
+  For a d or f electron, the code adds every electron of the same shell n that is not in the
+  same subshell (n1) at full weight 1.00. In Slater's (1930) grouping the nf group lies to
+  the right of nd, so nf electrons do not screen an nd electron. For hafnium (4f14 5d2) the 14
+  4f electrons are wrongly added to the 4d screening, giving 53.15 instead of 39.15, so
+  Element.zeff(n=4, o="d") is 18.85 where Slater gives 32.85. 89 (element, subshell) pairs
+  among the 118 elements are affected: every nd subshell that coexists with an nf
+  subshell, mainly the lanthanides and actinides plus the 5d and 4d subshells of the heavy
+  elements.
+upstream: new

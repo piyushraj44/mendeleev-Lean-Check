@@ -1,0 +1,14 @@
+id: econf-get-valence-hydrogen
+title: ElectronicConfiguration.get_valence raises TypeError when there is no noble gas core (hydrogen)
+area: Econf
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: mendeleev/econf.py:163-184
+property: MendeleevLean.Econf.get_valence_hydrogen
+summary: >
+  get_largest_core falls off the end of its loop and returns None when the configuration
+  does not contain even the helium core, as for hydrogen (1s1). get_valence then unpacks
+  that None, so it raises TypeError. The valence of hydrogen should be 1s1.
+  The same happens for any configuration without a complete noble gas core.
+upstream: "REPORTED (PR #295)"

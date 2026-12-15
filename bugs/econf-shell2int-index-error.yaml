@@ -1,0 +1,14 @@
+id: econf-shell2int-index-error
+title: ElectronicConfiguration.shell2int raises IndexError for every non-empty configuration
+area: Econf
+kind: crash
+severity: medium
+mendeleev_commit: b30426e
+source: mendeleev/econf.py:208-210
+property: MendeleevLean.Econf.shell2int_always_fails
+summary: >
+  shell2int is meant to return the configuration as a list of (n, l, e) tuples. It loops
+  over self.conf, which yields only the keys (n, orbital), so x[2] does not exist. Every
+  call on a configuration with at least one subshell raises IndexError; the method has
+  never been able to return a result for a real element.
+upstream: "REPORTED (PR #294)"
