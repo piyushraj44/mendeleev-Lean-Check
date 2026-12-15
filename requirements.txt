@@ -1,0 +1,1 @@
+mendeleev @ git+https://github.com/lmmentel/mendeleev@b30426e

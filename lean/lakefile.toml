@@ -1,0 +1,25 @@
+name = "MendeleevLean"
+defaultTargets = ["MendeleevLean"]
+
+[[lean_lib]]
+name = "MendeleevLean"
+
+[[lean_exe]]
+name = "utils_diff"
+root = "MendeleevLean.Utils.Diff"
+
+[[lean_exe]]
+name = "econf_diff"
+root = "MendeleevLean.Econf.Diff"
+
+[[lean_exe]]
+name = "en_diff"
+root = "MendeleevLean.Electronegativity.Diff"
+
+[[lean_exe]]
+name = "ion_diff"
+root = "MendeleevLean.Ion.Diff"
+
+[[lean_exe]]
+name = "element_diff"
+root = "MendeleevLean.Element.Diff"
