@@ -16,3 +16,5 @@ import MendeleevLean.Element.Props
 import MendeleevLean.Electronegativity.Model
 import MendeleevLean.Electronegativity.Spec
 import MendeleevLean.Electronegativity.Props
+import MendeleevLean.Fixes.Simple
+import MendeleevLean.Fixes.Slater

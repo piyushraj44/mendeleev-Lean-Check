@@ -23,3 +23,11 @@ root = "MendeleevLean.Ion.Diff"
 [[lean_exe]]
 name = "element_diff"
 root = "MendeleevLean.Element.Diff"
+
+[[lean_exe]]
+name = "fix_simple_diff"
+root = "MendeleevLean.Fixes.SimpleDiff"
+
+[[lean_exe]]
+name = "fix_slater_diff"
+root = "MendeleevLean.Fixes.SlaterDiff"

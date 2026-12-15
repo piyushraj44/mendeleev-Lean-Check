@@ -11,6 +11,8 @@ Pinned to mendeleev commit `b30426e`. Lean 4.37.0, no Mathlib.
 3. **Say what it should do.** `Spec.lean` has the textbook version (Slater 1930, Parr 1999, and so on). `Props.lean` has theorems that Lean checks: some prove the code is right, others prove it differs from the spec with a concrete example.
 4. **Check it on the real library.** Every difference that the real mendeleev also shows becomes a bug record with a script that reproduces it.
 
+It also has fixes for four of the bugs, with Lean proofs that each fix is correct. See [fixes/](fixes/README.md).
+
 Areas: electronic configurations, electronegativity, ions and formatting, elements, isotopes and units.
 
 ## Run
